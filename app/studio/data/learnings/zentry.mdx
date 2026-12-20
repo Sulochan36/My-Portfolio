@@ -1,0 +1,153 @@
+---
+title: "Zentry — GSAP Learning & Recreation"
+description: "Exploring GSAP animations and recreating the Zentry 2024 website as a learning project."
+date: "2026-12-20"
+cover: "/studio/learning/zentry-gsap.png"
+livePreview: https://zentry-gsap-coral.vercel.app/
+githubLink: https://github.com/Sulochan36/Awwwards-GSAP-JM
+tags: ["gsap", "animation", "recreation"]
+---
+
+
+
+A recreation of Zentry's 2024 website design, built while following the [JavaScript Mastery GSAP tutorial](https://youtu.be/zA9r5zTllx4?si=jjOLlVKQstjHHLWu).
+
+This project was primarily created to explore GSAP animations and understand how complex, interactive web experiences are implemented using React and Next.js.
+
+Rather than focusing on building a new product, the goal was to gain practical experience with animation timelines, scroll-driven interactions, 3D transforms, and GSAP's integration with React.
+
+## Overview
+
+- **Project Type:** Website Recreation / Learning Project
+- **Original Website:** Zentry (2024)
+- **Tutorial:** JavaScript Mastery
+- **Focus:** GSAP and Creative Frontend Development
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- GSAP
+- GSAP ScrollTrigger
+- @gsap/react
+
+## GSAP Concepts Explored
+
+### 1. Core Animations
+
+- `gsap.to()` — Animate properties toward specified values.
+- `gsap.from()` — Animate from specified starting values.
+- `gsap.set()` — Set animation properties immediately.
+- `gsap.timeline()` — Sequence multiple animations.
+- `gsap.context()` — Scope animations and manage cleanup.
+
+### 2. ScrollTrigger
+
+Explored scroll-based animation control using:
+
+- `trigger`, `start`, and `end`
+- `scrub` and `pin`
+- `pinSpacing`
+- `toggleActions`
+- Scroll-triggered timelines
+- Scroll-linked clip-path animations
+
+### 3. Scroll-driven Animations
+
+Implemented animations that progress with the user's scroll position.
+
+Examples:
+- Hero frame clip-path transformation.
+- About section image expansion.
+- Border-radius transitions.
+- Pinned sections with scroll-linked animations.
+
+### 4. Timelines and Stagger
+
+- Coordinating multiple animations using timelines.
+- Attaching timelines to ScrollTrigger.
+- Animating individual words using stagger.
+- Creating sequential reveal animations.
+
+### 5. 3D Transforms and Interactive Effects
+
+- `rotateX` and `rotateY`
+- `transformPerspective`
+- `translate3d`
+- Mouse-coordinate-based rotation.
+- Interactive image tilt with smooth easing.
+
+### 6. Easing and Motion
+
+Explored GSAP easing functions:
+
+- `power1.inOut`
+- `power2.inOut`
+
+Used them to create smoother transitions and more natural motion.
+
+### 7. React Integration
+
+Used `@gsap/react` to manage animations within React components.
+
+Concepts explored:
+- `useGSAP()`
+- Dependency-based animation updates.
+- `revertOnUpdate`.
+- React lifecycle-aware animation setup.
+
+### 8. Animation Lifecycle and Cleanup
+
+- Using `gsap.context()` and `ctx.revert()`.
+- Cleaning up animations during component lifecycle changes.
+- Preventing duplicate or stale animations after rerenders.
+
+### 9. Additional Techniques
+
+- GSAP callbacks: `onStart`.
+- Video transitions using scale, width, and height.
+- Navbar show/hide animations based on scroll direction.
+- CSS `clip-path` animation.
+- Animation of `transformOrigin`.
+
+## Key Implementations
+
+| Component | Concepts explored |
+|---|---|
+| Hero | Video transitions, timelines, callbacks, ScrollTrigger |
+| About | Pinned scroll animation, scrub, clip-path, image expansion |
+| AnimatedTitle | Stagger, 3D transforms, scroll-triggered reveals |
+| Story | Mouse-follow interaction, 3D rotation |
+| Navbar | Scroll direction detection, show/hide animations |
+| Features | Interactive 3D tilt and hover effects |
+
+
+## Challenges & Fixes
+
+### 1. Video Loading Race Condition
+- **Issue:** Cached videos sometimes finished loading before React hydration, causing `onLoadedData` to be missed.
+- **Fix:** Accounted for videos that were already loaded instead of relying solely on the event handler.
+
+### 2. Fragile Video Loading Counter
+- **Issue:** Using `loadedVideos === totalVideos - 1` caused the loading state to get stuck if the counter exceeded the expected value due to repeated or early video events.
+- **Fix:** Replaced strict equality (`===`) with a greater-than-or-equal check (`>=`) to make the loading condition more reliable.
+
+## Key Takeaways
+
+Through this project, I gained practical experience with:
+
+- Thinking in animation sequences rather than isolated effects.
+- Connecting animation progress to scroll position.
+- Understanding how ScrollTrigger controls complex page interactions.
+- Managing GSAP animations within React's component lifecycle.
+- Creating interactive effects using mouse coordinates and 3D transforms.
+- Using easing and stagger to improve the feel of animations.
+
+## Credits
+
+- **Tutorial and Guidance:** [JavaScript Mastery](https://youtu.be/zA9r5zTllx4?si=jjOLlVKQstjHHLWu)
+- **Animation Library:** [GSAP](https://gsap.com/)
+
+This is a learning-focused recreation. The original design and tutorial concepts belong to their respective creators.
